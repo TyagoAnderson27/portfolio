@@ -14,5 +14,13 @@ const PROJETOS = [
     tecnologias: ["HTML", "CSS", "JavaScript", "Firebase", "PWA"],
     site: "https://tyagoanderson27.github.io/barbearia-t2/",
     imagem: "image/barbearia.png",
+  },
+  {
+    titulo: "Sistema de gerenciamento PWA",
+    resumo: "Aplicativo instalável para restaurantes: mesas, comandas, conta, estoque com custo e faturamento mensal. Funciona sem internet e sincroniza entre vários celulares, com login de dono e de equipe.",
+    tecnologias: ["JavaScript", "PWA", "Firebase", "Firestore", "HTML", "CSS"],
+    site: "https://tyagoanderson27.github.io/sistema-gerenciamento-pwa/",
+    codigo: "",
+    imagem: "image/sistema-gerenciamento.png"
   }
 ];
