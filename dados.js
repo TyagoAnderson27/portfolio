@@ -13,7 +13,7 @@ const PROJETOS = [
     resumo: "Sistema de agendamento com painel de administração e aplicativo instalável. O cliente escolhe serviço, barbeiro e horário, e a barbearia confirma pelo WhatsApp.",
     tecnologias: ["HTML", "CSS", "JavaScript", "Firebase", "PWA"],
     site: "https://tyagoanderson27.github.io/barbearia-t2/",
-    imagem: "image/barbearia.png",
+    imagem: "image/projetos/barbearia.png",
   },
   {
     titulo: "Sistema de gerenciamento PWA",
@@ -21,6 +21,6 @@ const PROJETOS = [
     tecnologias: ["JavaScript", "PWA", "Firebase", "Firestore", "HTML", "CSS"],
     site: "https://tyagoanderson27.github.io/sistema-gerenciamento-pwa/",
     codigo: "",
-    imagem: "image/sistema-gerenciamento.png"
+    imagem: "image/projetos/sistema-gerenciamento.png"
   }
 ];

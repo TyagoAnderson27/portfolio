@@ -16,6 +16,7 @@
 
   // Botões de contato (o que não estiver preenchido é ocultado)
   const cZap = $("#cZap"); if (zapLink) cZap.href = zapLink; else cZap.hidden = true;
+  const cZapCena = $("#cZapCena"); if (cZapCena) { if (zapLink) cZapCena.href = zapLink; else cZapCena.hidden = true; }
   const cEmail = $("#cEmail"); if (PERFIL.email) cEmail.href = "mailto:" + PERFIL.email; else cEmail.hidden = true;
   const cGit = $("#cGit"); if (PERFIL.github) cGit.href = PERFIL.github; else cGit.hidden = true;
   const cLin = $("#cLin"); if (PERFIL.linkedin) cLin.href = PERFIL.linkedin; else cLin.hidden = true;
@@ -69,6 +70,8 @@
   pilulas.forEach((p) => p.addEventListener("click", () => {
     if (p.getAttribute("aria-expanded") === "true") fechar(p); else abrir(p.dataset.painel, true);
   }));
+  // Botões de fora do menu que abrem uma janela (ex.: "Ver projetos" na cena do mago)
+  document.querySelectorAll("[data-abrir]").forEach((b) => b.addEventListener("click", () => abrir(b.dataset.abrir, true)));
   document.querySelectorAll(".fechar").forEach((b) => b.addEventListener("click", () => {
     const q = b.closest(".quadro");
     fechar(pilulas.find((x) => "painel-" + x.dataset.painel === q.id));
