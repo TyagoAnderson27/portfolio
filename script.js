@@ -12,7 +12,7 @@
   $("#marca").textContent = nome.toLowerCase().replace(/\s+/g, "_");
   $("#pNome").textContent = nome;
   $("#rodape").textContent = nome + ". Portfólio feito à mão com HTML, CSS e JavaScript.";
-  document.title = nome + " | Técnico em mecatrônica e desenvolvedor de sistemas";
+  document.title = nome + " | Desenvolvedor Front-End em Fortaleza";
 
   // Botões de contato (o que não estiver preenchido é ocultado)
   const cZap = $("#cZap"); if (zapLink) cZap.href = zapLink; else cZap.hidden = true;
