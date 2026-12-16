@@ -9,6 +9,13 @@ const PERFIL = {
 };
 const PROJETOS = [
   {
+    titulo: "Landing page para loja de maquiagem",
+    resumo: "Landing page com catálogo e sacolinha: a cliente escolhe os produtos, vê o total na hora e envia o pedido pronto pelo WhatsApp. Tem vídeo de make em 3 passos, kit com um toque, horário de funcionamento ao vivo e mapa. Marca fictícia, feita como modelo para lojas de bairro.",
+    tecnologias: ["HTML", "CSS", "JavaScript", "Landing page", "SEO local"],
+    site: "https://tyagoanderson27.github.io/portfolio/demos/bella-make/",
+    imagem: "image/projetos/landing-bella-make.png"
+  },
+  {
     titulo: "Agenda online para barbearia",
     resumo: "Sistema de agendamento com painel de administração e aplicativo instalável. O cliente escolhe serviço, barbeiro e horário, e a barbearia confirma pelo WhatsApp.",
     tecnologias: ["HTML", "CSS", "JavaScript", "Firebase", "PWA"],
