@@ -7,9 +7,9 @@
   <title>Sites e agendamento online para pequenos negócios em Fortaleza | Tiago Ferreira</title>
   <meta name="description"
     content="Catálogo com pedido pelo WhatsApp, agenda online e sistema de gestão para pequenos negócios de Fortaleza. Rápido no celular e fácil de usar. Peça seu orçamento.">
-  <meta name="theme-color" content="#0b3d24">
+  <meta name="theme-color" content="#071a3a">
   <link rel="canonical" href="https://tyagoanderson27.github.io/portfolio/servicos/">
-  <link rel="icon" type="image/png" href="../image/logo/favicon-tf.png">
+  <link rel="icon" type="image/png" href="img/favicon-azul.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Tiago Ferreira">
@@ -17,7 +17,7 @@
   <meta property="og:description"
     content="Sites, catálogos e agenda online para pequenos negócios de Fortaleza. Veja projetos no ar e peça seu orçamento.">
   <meta property="og:url" content="https://tyagoanderson27.github.io/portfolio/servicos/">
-  <meta property="og:image" content="https://tyagoanderson27.github.io/portfolio/image/og-portfolio.png">
+  <meta property="og:image" content="https://tyagoanderson27.github.io/portfolio/servicos/img/og-servicos.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,15 +27,15 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
   <style>
     :root {
-      --verde: #1a8f4e;
-      --verde-escuro: #0b3d24;
-      --verde-claro: #e8f6ee;
+      --azul: #1668d6;
+      --azul-escuro: #071a3a;
+      --azul-claro: #e9f1fd;
       --zap: #1fa855;
-      --tinta: #14231b;
-      --texto: #36473d;
-      --suave: #5e7067;
-      --linha: #dce8e1;
-      --fundo: #f7faf8;
+      --tinta: #0f1a2b;
+      --texto: #364152;
+      --suave: #5d6878;
+      --linha: #dde5f0;
+      --fundo: #f6f9fd;
       --f-texto: "IBM Plex Sans", system-ui, "Segoe UI", Arial, sans-serif;
       --f-mono: "JetBrains Mono", "Courier New", monospace;
     }
@@ -47,12 +47,12 @@
     h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
     h1, h2, h3 { color: var(--tinta); line-height: 1.2; }
     img { display: block; max-width: 100%; height: auto; }
-    a { color: var(--verde); }
-    :focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+    a { color: var(--azul); }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
     .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     section { padding: 64px 0; }
     @media (min-width: 900px) { section { padding: 88px 0; } }
-    .selo { font: 500 14px/1 var(--f-mono); color: var(--verde); letter-spacing: .02em; margin-bottom: 14px; }
+    .selo { font: 500 14px/1 var(--f-mono); color: var(--azul); letter-spacing: .02em; margin-bottom: 14px; }
     .titulo { font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; max-width: 22ch; }
     .sub { margin-top: 14px; max-width: 60ch; color: var(--suave); }
 
@@ -62,7 +62,7 @@
     .btn-zap { background: var(--zap); color: #fff; box-shadow: 0 6px 18px rgba(31, 168, 85, .3); }
     .btn-zap:hover { background: #18934a; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(31, 168, 85, .35); }
     .btn-linha { border: 2px solid var(--linha); color: var(--tinta); background: #fff; }
-    .btn-linha:hover { border-color: var(--verde); }
+    .btn-linha:hover { border-color: var(--azul); }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 
     /* Topo */
@@ -74,25 +74,25 @@
     @media (max-width: 420px) { .topo .btn span { display: none; } .topo .btn { width: 44px; padding: 0; } }
 
     /* Hero */
-    .hero { background: linear-gradient(180deg, var(--verde-claro), #fff 85%); padding-top: 48px; }
+    .hero { background: linear-gradient(180deg, var(--azul-claro), #fff 85%); padding-top: 48px; }
     .hero .wrap { display: grid; gap: 40px; align-items: center; }
     @media (min-width: 900px) { .hero { padding-top: 72px; } .hero .wrap { grid-template-columns: 1.05fr 1fr; gap: 56px; } }
     .hero h1 { font-size: clamp(32px, 6vw, 50px); font-weight: 700; letter-spacing: -.01em; }
-    .hero h1 em { font-style: normal; color: var(--verde); }
+    .hero h1 em { font-style: normal; color: var(--azul); }
     .hero .sub { font-size: 19px; color: var(--texto); }
     .hero .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .garantias { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; list-style: none; font-size: 15px; color: var(--suave); }
-    .garantias li::before { content: "✓ "; color: var(--verde); font-weight: 700; }
+    .garantias li::before { content: "✓ "; color: var(--azul); font-weight: 700; }
     .vitrine { position: relative; }
-    .vitrine img { border-radius: 14px; box-shadow: 0 24px 50px rgba(11, 61, 36, .18); border: 1px solid var(--linha); }
-    .vitrine img + img { position: absolute; width: 46%; right: -6px; bottom: -28px; box-shadow: 0 18px 36px rgba(11, 61, 36, .25); }
+    .vitrine img { border-radius: 14px; box-shadow: 0 24px 50px rgba(7, 26, 58, .18); border: 1px solid var(--linha); }
+    .vitrine img + img { position: absolute; width: 46%; right: -6px; bottom: -28px; box-shadow: 0 18px 36px rgba(7, 26, 58, .25); }
     @media (max-width: 899px) { .vitrine { margin-bottom: 28px; } }
 
     /* Serviços */
     .servicos { display: grid; gap: 16px; margin-top: 36px; }
     @media (min-width: 640px) { .servicos { grid-template-columns: 1fr 1fr; } }
     .servico { padding: 26px; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); }
-    .servico .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--verde-claro); color: var(--verde); margin-bottom: 16px; }
+    .servico .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--azul-claro); color: var(--azul); margin-bottom: 16px; }
     .servico .ico svg { width: 24px; height: 24px; }
     .servico h3 { font-size: 20px; margin-bottom: 8px; }
     .servico p { font-size: 16px; }
@@ -107,7 +107,7 @@
     .projeto div { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
     .projeto h3 { font-size: 19px; }
     .projeto p { font-size: 16px; flex: 1; }
-    .projeto .tag { align-self: flex-start; font: 500 12px/1 var(--f-mono); padding: 6px 10px; border-radius: 999px; background: var(--verde-claro); color: var(--verde-escuro); }
+    .projeto .tag { align-self: flex-start; font: 500 12px/1 var(--f-mono); padding: 6px 10px; border-radius: 999px; background: var(--azul-claro); color: var(--azul-escuro); }
     .projeto a { font-weight: 600; text-decoration: none; margin-top: 6px; }
     .projeto a:hover { text-decoration: underline; }
 
@@ -115,14 +115,14 @@
     .passos { display: grid; gap: 16px; margin-top: 36px; list-style: none; counter-reset: passo; }
     @media (min-width: 760px) { .passos { grid-template-columns: repeat(4, 1fr); } }
     .passos li { counter-increment: passo; padding: 24px; border-radius: 14px; border: 1px solid var(--linha); }
-    .passos li::before { content: counter(passo); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--verde-escuro); color: #fff; font: 700 16px/1 var(--f-mono); margin-bottom: 14px; }
+    .passos li::before { content: counter(passo); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--azul-escuro); color: #fff; font: 700 16px/1 var(--f-mono); margin-bottom: 14px; }
     .passos h3 { font-size: 18px; margin-bottom: 6px; }
     .passos p { font-size: 15px; }
 
     /* Sobre */
     .sobre { display: grid; gap: 28px; align-items: center; }
     @media (min-width: 760px) { .sobre { grid-template-columns: 200px 1fr; gap: 48px; } }
-    .sobre img { width: 160px; border-radius: 24px; background: #030d08; }
+    .sobre img { width: 160px; border-radius: 24px; }
     .sobre p + p { margin-top: 14px; }
 
     /* Perguntas */
@@ -130,12 +130,12 @@
     details { border-bottom: 1px solid var(--linha); }
     summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 600; color: var(--tinta); }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font: 700 22px/1 var(--f-mono); color: var(--verde); }
+    summary::after { content: "+"; font: 700 22px/1 var(--f-mono); color: var(--azul); }
     details[open] summary::after { content: "–"; }
     details p { padding: 0 0 20px; }
 
     /* Chamada final */
-    .final { background: var(--verde-escuro); color: #d6efe0; text-align: center; }
+    .final { background: var(--azul-escuro); color: #d3e2f7; text-align: center; }
     .final h2 { color: #fff; font-size: clamp(28px, 4.6vw, 40px); max-width: 20ch; margin: 0 auto; }
     .final p { margin: 14px auto 28px; max-width: 52ch; }
 
@@ -160,7 +160,7 @@
 
   <header class="topo">
     <div class="wrap">
-      <a class="marca" href="#inicio"><img src="../image/logo/logo-tf-verde.webp" alt="" width="36" height="36">Tiago
+      <a class="marca" href="#inicio"><img src="img/logo-tf-azul.jpg" alt="" width="36" height="36">Tiago
         Ferreira</a>
       <a class="btn btn-zap js-zap" href="https://wa.me/5585982168707" target="_blank" rel="noopener"
         aria-label="Chamar no WhatsApp"><svg aria-hidden="true">
@@ -332,7 +332,7 @@
 
     <section class="faixa" id="sobre">
       <div class="wrap sobre">
-        <img src="../image/logo/logo-tf-verde.webp" alt="Logo TF" width="160" height="160" loading="lazy">
+        <img src="img/logo-tf-azul.jpg" alt="Logo TF" width="160" height="160" loading="lazy">
         <div>
           <p class="selo">quem faz</p>
           <h2 class="titulo">Prazer, sou o Tiago.</h2>
