@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Malu faz 7! · Convite com experiência virtual</title>
+  <meta name="description"
+    content="Convite de aniversário animado: presente que se abre, balões, contagem regressiva e confirmação de presença pelo WhatsApp. Modelo de demonstração.">
+  <meta name="theme-color" content="#7cc8ff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Você foi convidado! Malu faz 7 🎈">
+  <meta property="og:description"
+    content="Abra o presente e confirme sua presença pelo WhatsApp. Modelo de demonstração de convite com experiência virtual.">
+  <meta property="og:url" content="https://tyagoanderson27.github.io/portfolio/demos/convite-aniversario/">
+  <meta property="og:image" content="https://tyagoanderson27.github.io/portfolio/demos/convite-aniversario/og-convite.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='26' rx='18' ry='22' fill='%23ff6b6b'/%3E%3Cpath d='M32 48l-4 6h8z' fill='%23ff6b6b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+  <style>
+    :root {
+      --ceu-1: #7cc8ff;
+      --ceu-2: #d4efff;
+      --coral: #ff6b6b;
+      --amarelo: #ffd23f;
+      --roxo: #6c5ce7;
+      --verde: #2ecc8f;
+      --tinta: #1d2b4f;
+      --texto: #3a4767;
+      --f-titulo: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+      --f-texto: "Nunito", system-ui, "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 400 18px/1.6 var(--f-texto); color: var(--texto); background: linear-gradient(180deg, var(--ceu-1) 0%, var(--ceu-2) 55%, #fff7e8 100%) fixed; overflow-x: hidden; }
+    body.fechado { overflow: hidden; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--f-titulo); color: var(--tinta); line-height: 1.05; }
+    button, input, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+    .demo { position: relative; z-index: 30; background: var(--tinta); color: #fff; text-align: center; font-size: 13px; padding: 7px 12px; }
+
+    /* ---------- Abertura: o presente ---------- */
+    .abertura { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 40%, #a6dcff, #5bb4f5 70%); }
+    .abertura h1 { font-size: clamp(34px, 9vw, 56px); color: #fff; text-shadow: 0 4px 0 rgba(29, 43, 79, .18); }
+    .abertura p { color: #fff; font-weight: 700; margin-top: 8px; }
+    .presente { display: block; margin: 28px auto 18px; width: 210px; height: 210px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .presente svg { width: 100%; height: 100%; overflow: visible; }
+    .toque { display: inline-block; margin-top: 4px; padding: 8px 18px; border-radius: 999px; background: rgba(255, 255, 255, .25); color: #fff; font-weight: 800; letter-spacing: .02em; }
+
+    #confete { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+    /* ---------- Topo do convite ---------- */
+    .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 40px 0 120px; }
+    .nuvem { position: absolute; background: #fff; border-radius: 999px; opacity: .85; }
+    .nuvem::before, .nuvem::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+    .nuvem::before { width: 55%; height: 160%; left: 14%; bottom: 20%; }
+    .nuvem::after { width: 40%; height: 120%; right: 12%; bottom: 25%; }
+    .baloes { position: absolute; inset: 0; pointer-events: none; }
+    .balao { position: absolute; bottom: 0; width: 64px; will-change: transform; }
+    .hero-texto { position: relative; z-index: 2; }
+    .chamada { font: 800 18px/1.2 var(--f-texto); color: var(--tinta); text-transform: uppercase; letter-spacing: .14em; }
+    .nome { font-size: clamp(96px, 30vw, 180px); color: var(--coral); text-shadow: 0 6px 0 #fff, 0 12px 0 rgba(29, 43, 79, .12); margin: 6px 0 0; }
+    .nome .char { display: inline-block; }
+    .faz { display: flex; align-items: center; justify-content: center; gap: 14px; font: 800 clamp(26px, 7vw, 38px)/1 var(--f-titulo); color: var(--tinta); }
+    .idade { display: grid; place-items: center; width: clamp(84px, 22vw, 110px); aspect-ratio: 1; border-radius: 50%; background: var(--amarelo); color: var(--tinta); font-size: clamp(52px, 14vw, 72px); box-shadow: 0 8px 0 #e8b400; }
+    .rolar { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; z-index: 2; font-weight: 800; color: var(--tinta); font-size: 15px; }
+    .rolar span { display: block; font-size: 24px; }
+
+    /* ---------- Seções ---------- */
+    section.bloco { padding: 56px 0; position: relative; }
+    .cartao { background: #fff; border-radius: 28px; padding: 28px 24px; box-shadow: 0 14px 0 rgba(29, 43, 79, .06), 0 20px 40px rgba(29, 43, 79, .1); }
+    .titulo { font-size: clamp(34px, 8vw, 46px); text-align: center; margin-bottom: 20px; }
+    .titulo em { font-style: normal; color: var(--roxo); }
+
+    .contagem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .unidade { text-align: center; border-radius: 20px; padding: 14px 4px 10px; background: var(--ceu-2); }
+    .unidade:nth-child(2) { background: #ffe3e3; }
+    .unidade:nth-child(3) { background: #fff3c4; }
+    .unidade:nth-child(4) { background: #e6e1ff; }
+    .unidade b { display: block; font: 800 clamp(30px, 9vw, 44px)/1 var(--f-titulo); color: var(--tinta); }
+    .unidade small { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+
+    .infos { display: grid; gap: 14px; }
+    .info { display: flex; gap: 16px; align-items: flex-start; }
+    .info .ico { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; font-size: 26px; }
+    .info h3 { font-size: 22px; }
+    .info p { font-size: 17px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; font: 800 17px/1 var(--f-texto); }
+    .btn-claro { background: var(--ceu-2); color: var(--tinta); }
+    .btn-zap { background: #1fa855; color: #fff; box-shadow: 0 6px 0 #138040; }
+    .btn-zap:active { translate: 0 3px; box-shadow: 0 3px 0 #138040; }
+    .btn svg { width: 22px; height: 22px; }
+    .ilustrativo { margin-top: 10px; font-size: 13px; color: #7a86a3; }
+
+    /* Formulário */
+    form { display: grid; gap: 16px; }
+    label { font-weight: 800; color: var(--tinta); display: block; margin-bottom: 6px; }
+    input[type="text"], textarea { width: 100%; border: 2px solid #d8e3f3; border-radius: 16px; padding: 14px 16px; background: #fbfdff; color: var(--tinta); }
+    input[type="text"]:focus, textarea:focus { border-color: var(--roxo); outline: none; }
+    textarea { min-height: 90px; resize: vertical; }
+    .contadores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .contador { border: 2px solid #d8e3f3; border-radius: 16px; padding: 10px 12px; text-align: center; }
+    .contador span { display: block; font-weight: 800; color: var(--tinta); }
+    .stepper { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
+    .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ceu-2); color: var(--tinta); font: 800 24px/1 var(--f-titulo); cursor: pointer; }
+    .stepper output { min-width: 24px; font: 800 26px/1 var(--f-titulo); color: var(--tinta); }
+    .erro { color: #c0392b; font-weight: 700; font-size: 15px; margin-top: 6px; }
+    form .btn-zap { width: 100%; min-height: 58px; font-size: 18px; }
+
+    /* Prévia do WhatsApp */
+    dialog { width: min(420px, calc(100% - 32px)); border: 0; border-radius: 28px; padding: 24px; color: var(--texto); }
+    dialog::backdrop { background: rgba(29, 43, 79, .55); }
+    dialog h2 { font-size: 28px; margin-bottom: 14px; }
+    .zap-tela { background: #e5ddd5; border-radius: 18px; padding: 16px; }
+    .bolha { background: #dcf8c6; border-radius: 14px 14px 4px 14px; padding: 10px 12px; margin-left: 24px; white-space: pre-line; font-size: 15px; color: #1f2c34; box-shadow: 0 1px 1px rgba(0, 0, 0, .1); }
+    .nota { font-size: 14px; color: #7a86a3; margin: 12px 0 16px; }
+    dialog .acoes { margin-top: 0; }
+    dialog .btn { flex: 1 1 auto; padding: 0 16px; white-space: nowrap; }
+
+    footer { text-align: center; padding: 40px 20px 56px; font-size: 15px; }
+    footer a { color: var(--roxo); font-weight: 800; }
+
+    .estrela { position: absolute; color: var(--amarelo); font-size: 22px; pointer-events: none; }
+    #detalhes { overflow-x: clip; }
+    .aviao { position: absolute; top: 18px; left: 0; width: 120px; pointer-events: none; z-index: 1; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+
+<body class="fechado">
+  <div class="demo"><b>MODELO DE DEMONSTRAÇÃO</b> · aniversariante, data e local fictícios</div>
+
+  <!-- Abertura -->
+  <div class="abertura" id="abertura">
+    <div>
+      <h1>Você foi convidado!</h1>
+      <button class="presente" id="presente" type="button" aria-label="Abrir o presente e ver o convite">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g id="caixa">
+            <rect x="30" y="92" width="140" height="100" rx="10" fill="#ff6b6b" />
+            <rect x="30" y="92" width="140" height="16" fill="#e85454" />
+            <rect x="88" y="92" width="24" height="100" fill="#ffd23f" />
+          </g>
+          <g id="tampa">
+            <rect x="20" y="66" width="160" height="32" rx="10" fill="#ff8585" />
+            <rect x="88" y="66" width="24" height="32" fill="#ffd23f" />
+            <path d="M100 66c-10-26-46-30-44-10 2 14 30 12 44 10Z" fill="#ffd23f" stroke="#e8b400" stroke-width="3" />
+            <path d="M100 66c10-26 46-30 44-10-2 14-30 12-44 10Z" fill="#ffd23f" stroke="#e8b400" stroke-width="3" />
+            <circle cx="100" cy="64" r="8" fill="#e8b400" />
+          </g>
+        </svg>
+      </button>
+      <span class="toque">toque no presente</span>
+    </div>
+  </div>
+
+  <canvas id="confete" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- Topo -->
+    <header class="hero" id="topo">
+      <div class="nuvem" style="width:150px;height:44px;top:12%;left:-4%"></div>
+      <div class="nuvem" style="width:110px;height:34px;top:26%;right:-2%"></div>
+      <div class="nuvem" style="width:180px;height:50px;bottom:18%;left:8%"></div>
+      <div class="baloes" id="baloes" aria-hidden="true"></div>
+      <div class="hero-texto">
+        <p class="chamada" id="chamada">Vem comemorar comigo!</p>
+        <h1 class="nome" id="nome">Malu</h1>
+        <p class="faz" id="faz">faz <span class="idade" id="idade">7</span> anos</p>
+      </div>
+      <a class="rolar" href="#contagem" id="rolar">ver o convite<span aria-hidden="true">↓</span></a>
+    </header>
+
+    <!-- Contagem -->
+    <section class="bloco" id="contagem">
+      <div class="wrap">
+        <div class="cartao revela">
+          <h2 class="titulo">Falta <em>pouquinho!</em></h2>
+          <div class="contagem" role="timer" aria-live="off">
+            <div class="unidade"><b id="cDias">00</b><small>dias</small></div>
+            <div class="unidade"><b id="cHoras">00</b><small>horas</small></div>
+            <div class="unidade"><b id="cMin">00</b><small>min</small></div>
+            <div class="unidade"><b id="cSeg">00</b><small>seg</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalhes -->
+    <section class="bloco" id="detalhes">
+      <svg class="aviao" id="aviao" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M6 30h26" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round" />
+        <path d="M34 22h48l14 8-14 8H34z" fill="#6c5ce7" />
+        <path d="M54 22l10-14h8l-6 14zM54 38l10 14h8l-6-14z" fill="#8b7ff0" />
+        <rect x="40" y="27" width="6" height="6" rx="2" fill="#fff" />
+        <rect x="50" y="27" width="6" height="6" rx="2" fill="#fff" />
+        <rect x="60" y="27" width="6" height="6" rx="2" fill="#fff" />
+      </svg>
+      <div class="wrap">
+        <div class="cartao revela">
+          <h2 class="titulo">Anota <em>aí!</em></h2>
+          <div class="infos">
+            <div class="info">
+              <div class="ico" style="background:#ffe3e3" aria-hidden="true">📅</div>
+              <div>
+                <h3>Quando</h3>
+                <p>Sábado, 20 de fevereiro de 2027<br>das 15h às 19h</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="ico" style="background:#d4efff" aria-hidden="true">📍</div>
+              <div>
+                <h3>Onde</h3>
+                <p>Espaço Festa no Céu<br>Fortaleza, CE</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="ico" style="background:#fff3c4" aria-hidden="true">👟</div>
+              <div>
+                <h3>Traje</h3>
+                <p>Venha confortável: vai ter pula-pula e piscina de bolinhas!</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="ico" style="background:#e6e1ff" aria-hidden="true">🎁</div>
+              <div>
+                <h3>Sugestão de presente</h3>
+                <p>Roupa tamanho 8 ou calçado 30. Sua presença já é o melhor presente!</p>
+              </div>
+            </div>
+          </div>
+          <div class="acoes">
+            <a class="btn btn-claro" target="_blank" rel="noopener"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Anivers%C3%A1rio%20da%20Malu%20-%207%20anos&dates=20270220T180000Z/20270220T220000Z&details=Convite%20de%20demonstra%C3%A7%C3%A3o&location=Fortaleza%2C%20CE">📅
+              Salvar na agenda</a>
+            <a class="btn btn-claro" target="_blank" rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&query=Fortaleza%2C%20CE">🗺️ Como chegar</a>
+          </div>
+          <p class="ilustrativo">No convite de verdade, “Como chegar” abre o endereço exato da festa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmação -->
+    <section class="bloco" id="confirmar">
+      <div class="wrap">
+        <div class="cartao revela">
+          <h2 class="titulo">Você <em>vem?</em></h2>
+          <form id="form" novalidate>
+            <div>
+              <label for="fNome">Seu nome</label>
+              <input type="text" id="fNome" autocomplete="name" placeholder="Ex.: Família Souza" required>
+              <p class="erro" id="erroNome" hidden>Escreva seu nome para a Malu saber quem vem.</p>
+            </div>
+            <div class="contadores">
+              <div class="contador">
+                <span id="lAdultos">Adultos</span>
+                <div class="stepper" data-alvo="adultos" data-min="1">
+                  <button type="button" data-passo="-1" aria-label="Menos um adulto">−</button>
+                  <output id="adultos" aria-labelledby="lAdultos">1</output>
+                  <button type="button" data-passo="1" aria-label="Mais um adulto">+</button>
+                </div>
+              </div>
+              <div class="contador">
+                <span id="lCriancas">Crianças</span>
+                <div class="stepper" data-alvo="criancas" data-min="0">
+                  <button type="button" data-passo="-1" aria-label="Menos uma criança">−</button>
+                  <output id="criancas" aria-labelledby="lCriancas">0</output>
+                  <button type="button" data-passo="1" aria-label="Mais uma criança">+</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label for="fRecado">Recado para a Malu <span style="font-weight:600">(opcional)</span></label>
+              <textarea id="fRecado" placeholder="Parabéns, Malu! 🎉"></textarea>
+            </div>
+            <button class="btn btn-zap" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.2 1.4Z" />
+              </svg>Confirmar presença</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Convite com experiência virtual feito por<br>
+    <a href="https://tyagoanderson27.github.io/portfolio/solucoes/">Tiago Ferreira · Soluções em Tecnologia</a>
+  </footer>
+
+  <dialog id="previa" aria-labelledby="tPrevia">
+    <h2 id="tPrevia">Assim chega no WhatsApp 🎈</h2>
+    <div class="zap-tela">
+      <div class="bolha" id="bolha"></div>
+    </div>
+    <p class="nota">No convite de verdade, este botão abre o WhatsApp da família já com a mensagem pronta.</p>
+    <div class="acoes">
+      <a class="btn btn-zap" id="quero" target="_blank" rel="noopener"
+        href="https://wa.me/5585982168707?text=Oi%2C%20Tiago!%20Vi%20o%20convite%20da%20Malu%20e%20quero%20um%20convite%20assim.">Quero
+        um convite assim</a>
+      <button class="btn btn-claro" type="button" id="fecharPrevia">Fechar</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const temGsap = typeof gsap !== "undefined";
+    const semMovimento = !temGsap || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (temGsap) gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    /* ---------- Confete ---------- */
+    const tela = $("#confete");
+    const ctx = tela.getContext("2d");
+    let pedacos = [];
+    const cores = ["#ff6b6b", "#ffd23f", "#6c5ce7", "#2ecc8f", "#7cc8ff", "#ff9ff3"];
+    const ajustarTela = () => { tela.width = innerWidth * devicePixelRatio; tela.height = innerHeight * devicePixelRatio; };
+    ajustarTela();
+    addEventListener("resize", ajustarTela);
+
+    const soltarConfete = (x, y, quantidade) => {
+      for (let i = 0; i < quantidade; i++) {
+        const angulo = Math.random() * Math.PI * 2;
+        const forca = 6 + Math.random() * 10;
+        pedacos.push({
+          x, y, vx: Math.cos(angulo) * forca, vy: Math.sin(angulo) * forca - 8,
+          giro: Math.random() * Math.PI, vGiro: (Math.random() - .5) * .4,
+          w: 7 + Math.random() * 7, h: 4 + Math.random() * 5,
+          cor: cores[i % cores.length], vida: 1
+        });
+      }
+      if (pedacos.length === quantidade) requestAnimationFrame(desenharConfete);
+    };
+
+    const desenharConfete = () => {
+      const r = devicePixelRatio;
+      ctx.clearRect(0, 0, tela.width, tela.height);
+      pedacos.forEach((p) => {
+        p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.giro += p.vGiro; p.vida -= .006;
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.vida, 0);
+        ctx.translate(p.x * r, p.y * r);
+        ctx.rotate(p.giro);
+        ctx.fillStyle = p.cor;
+        ctx.fillRect(-p.w * r / 2, -p.h * r / 2, p.w * r, p.h * r * Math.abs(Math.cos(p.giro)));
+        ctx.restore();
+      });
+      pedacos = pedacos.filter((p) => p.vida > 0 && p.y < innerHeight + 40);
+      if (pedacos.length) requestAnimationFrame(desenharConfete);
+      else ctx.clearRect(0, 0, tela.width, tela.height);
+    };
+
+    /* ---------- Balões ---------- */
+    const corBalao = ["#ff6b6b", "#ffd23f", "#6c5ce7", "#2ecc8f", "#ff9ff3", "#4ea2ff"];
+    const criarBalao = (cor) => {
+      const div = document.createElement("div");
+      div.className = "balao";
+      div.innerHTML = `<svg viewBox="0 0 64 120"><ellipse cx="32" cy="32" rx="26" ry="31" fill="${cor}"/>
+        <ellipse cx="22" cy="20" rx="6" ry="9" fill="#fff" opacity=".35"/>
+        <path d="M32 63l-5 7h10z" fill="${cor}"/>
+        <path d="M32 70c-6 12 6 22 0 34s4 12 0 16" stroke="#8a94ad" stroke-width="1.5" fill="none"/></svg>`;
+      $("#baloes").appendChild(div);
+      return div;
+    };
+
+    const soltarBaloes = () => {
+      const total = innerWidth < 600 ? 9 : 14;
+      for (let i = 0; i < total; i++) {
+        const b = criarBalao(corBalao[i % corBalao.length]);
+        const escala = .7 + Math.random() * .6;
+        gsap.set(b, { left: `${(i / total) * 100 + Math.random() * 4}%`, scale: escala, opacity: .95 });
+        // Começa em um ponto aleatório da subida para já ter balões na tela ao abrir
+        gsap.fromTo(b, { y: 140 }, { y: -innerHeight * 1.35, duration: 10 + Math.random() * 8, ease: "none", repeat: -1 })
+          .progress(i < total / 2 ? .15 + Math.random() * .45 : Math.random() * .15);
+        gsap.to(b, { x: "+=" + (20 + Math.random() * 30), rotation: (Math.random() - .5) * 14, duration: 2 + Math.random() * 2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      }
+    };
+
+    /* ---------- Abertura ---------- */
+    const mostrarConvite = () => {
+      document.body.classList.remove("fechado");
+      $("#abertura").remove();
+    };
+
+    if (semMovimento) {
+      $("#presente").addEventListener("click", mostrarConvite);
+    } else {
+      const balanco = gsap.to("#presente", { rotation: 4, duration: .12, yoyo: true, repeat: 5, repeatDelay: 0, ease: "sine.inOut", paused: true });
+      const chacoalhar = () => balanco.restart();
+      const timerChacoalho = setInterval(chacoalhar, 2200);
+      gsap.from("#presente", { scale: 0, duration: .8, ease: "back.out(2)", delay: .2 });
+      gsap.to(".toque", { y: -6, duration: .7, yoyo: true, repeat: -1, ease: "sine.inOut" });
+
+      const nome = SplitText.create("#nome", { type: "chars" });
+      gsap.set([nome.chars, "#chamada", "#faz", "#rolar"], { autoAlpha: 0 });
+
+      $("#presente").addEventListener("click", () => {
+        clearInterval(timerChacoalho);
+        balanco.kill();
+        const caixa = $("#presente").getBoundingClientRect();
+        const tl = gsap.timeline();
+        tl.to("#presente", { scaleY: .88, scaleX: 1.08, transformOrigin: "50% 100%", duration: .15 })
+          .to("#presente", { scaleY: 1, scaleX: 1, duration: .25, ease: "back.out(3)" })
+          .to("#tampa", { y: -150, x: 60, rotation: 35, transformOrigin: "50% 50%", duration: .7, ease: "power2.out" }, "<")
+          .add(() => soltarConfete(caixa.left + caixa.width / 2, caixa.top + caixa.height * .45, 160), "<")
+          .to("#abertura", { autoAlpha: 0, duration: .6, delay: .35 })
+          .add(() => { mostrarConvite(); soltarBaloes(); })
+          .to("#chamada", { autoAlpha: 1, y: 0, duration: .5 }, "+=.05")
+          .fromTo(nome.chars, { autoAlpha: 0, y: -120, rotation: () => gsap.utils.random(-30, 30) },
+            { autoAlpha: 1, y: 0, rotation: 0, duration: .9, ease: "bounce.out", stagger: .09 }, "<.1")
+          .to("#faz", { autoAlpha: 1, duration: .3 }, "-=.3")
+          .from("#idade", { scale: 0, rotation: -180, duration: .8, ease: "back.out(2.5)" }, "<")
+          .add(() => { const r = $("#idade").getBoundingClientRect(); soltarConfete(r.left + r.width / 2, r.top + r.height / 2, 70); }, "-=.2")
+          .to("#rolar", { autoAlpha: 1, duration: .4 })
+          .add(() => gsap.to("#rolar span", { y: 6, duration: .6, yoyo: true, repeat: -1, ease: "sine.inOut" }));
+      }, { once: true });
+
+      // Entradas ao rolar
+      gsap.utils.toArray(".revela").forEach((el) => {
+        gsap.from(el, { y: 60, autoAlpha: 0, rotation: -2, duration: .8, ease: "back.out(1.4)",
+          scrollTrigger: { trigger: el, start: "top 85%" } });
+      });
+      gsap.from(".unidade", { scale: 0, duration: .6, ease: "back.out(2)", stagger: .1,
+        scrollTrigger: { trigger: ".contagem", start: "top 85%" } });
+      gsap.from(".info", { x: -40, autoAlpha: 0, duration: .5, stagger: .12,
+        scrollTrigger: { trigger: ".infos", start: "top 80%" } });
+
+      // Avião atravessa a tela conforme a rolagem
+      gsap.fromTo("#aviao", { x: -140 }, { x: () => innerWidth + 20, ease: "none",
+        scrollTrigger: { trigger: "#detalhes", start: "top bottom", end: "bottom top", scrub: .6, invalidateOnRefresh: true } });
+    }
+
+    /* ---------- Contagem regressiva ---------- */
+    const festa = new Date("2027-02-20T15:00:00-03:00").getTime();
+    const doisDigitos = (n) => String(n).padStart(2, "0");
+    const atualizarContagem = () => {
+      const falta = Math.max(festa - Date.now(), 0);
+      const valores = {
+        cDias: Math.floor(falta / 864e5), cHoras: Math.floor(falta / 36e5) % 24,
+        cMin: Math.floor(falta / 6e4) % 60, cSeg: Math.floor(falta / 1e3) % 60
+      };
+      Object.entries(valores).forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        const texto = id === "cDias" ? String(v) : doisDigitos(v);
+        if (el.textContent === texto) return;
+        el.textContent = texto;
+        if (!semMovimento && id !== "cSeg") gsap.fromTo(el, { y: -10, scale: 1.2 }, { y: 0, scale: 1, duration: .4, ease: "back.out(3)" });
+      });
+    };
+    atualizarContagem();
+    setInterval(atualizarContagem, 1000);
+
+    /* ---------- Confirmação ---------- */
+    document.querySelectorAll(".stepper").forEach((s) => {
+      const saida = document.getElementById(s.dataset.alvo);
+      const minimo = Number(s.dataset.min);
+      s.addEventListener("click", (e) => {
+        const botao = e.target.closest("button");
+        if (!botao) return;
+        const novo = Math.min(Math.max(Number(saida.textContent) + Number(botao.dataset.passo), minimo), 20);
+        saida.textContent = novo;
+        if (!semMovimento) gsap.fromTo(saida, { scale: 1.5 }, { scale: 1, duration: .3, ease: "back.out(3)" });
+      });
+    });
+
+    const campoNome = $("#fNome");
+    campoNome.addEventListener("input", () => { if (campoNome.value.trim()) $("#erroNome").hidden = true; });
+
+    $("#form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = campoNome.value.trim();
+      if (!nome) {
+        $("#erroNome").hidden = false;
+        campoNome.focus();
+        if (!semMovimento) gsap.fromTo(campoNome, { x: -8 }, { x: 0, duration: .4, ease: "elastic.out(1, .3)" });
+        return;
+      }
+      const recado = $("#fRecado").value.trim();
+      $("#bolha").textContent =
+        `Oi! Confirmo presença no aniversário da Malu 🎈\n\n` +
+        `Nome: ${nome}\nAdultos: ${$("#adultos").textContent} · Crianças: ${$("#criancas").textContent}` +
+        (recado ? `\n\nRecado: ${recado}` : "");
+      $("#previa").showModal();
+      if (!semMovimento) {
+        gsap.from("#previa", { scale: .85, autoAlpha: 0, duration: .4, ease: "back.out(2)" });
+        const r = e.submitter ? e.submitter.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+        soltarConfete(r.left + r.width / 2, r.top, 90);
+      }
+    });
+    $("#fecharPrevia").addEventListener("click", () => $("#previa").close());
+  </script>
+</body>
+
+</html>
